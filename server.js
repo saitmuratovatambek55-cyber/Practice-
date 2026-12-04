@@ -155,6 +155,18 @@ function initializeDatabase(databasePath = DEFAULT_DATABASE) {
       quantity INTEGER NOT NULL CHECK (quantity BETWEEN 1 AND 10),
       unit_price_kgs INTEGER NOT NULL CHECK (unit_price_kgs >= 0)
     );
+
+    CREATE TABLE IF NOT EXISTS booking_payments (
+      id INTEGER PRIMARY KEY,
+      booking_id INTEGER NOT NULL UNIQUE REFERENCES bookings(id) ON DELETE CASCADE,
+      provider TEXT NOT NULL,
+      method TEXT NOT NULL,
+      amount_kgs INTEGER NOT NULL CHECK (amount_kgs >= 0),
+      currency TEXT NOT NULL DEFAULT 'KGS',
+      status TEXT NOT NULL CHECK (status = 'SIMULATED'),
+      transaction_ref TEXT NOT NULL UNIQUE,
+      created_at TEXT NOT NULL
+    );
   `);
 
   const movieCount = db.prepare('SELECT COUNT(*) AS count FROM movies').get().count;
@@ -193,7 +205,7 @@ function initializeDatabase(databasePath = DEFAULT_DATABASE) {
         const time = times[timeIndex];
         const startsAt = `${dateKey}T${time}:00+06:00`;
         const peak = timeIndex >= 3 ? 60 : 0;
-        const weekend = new Date(`${dateKey}T00:00:00+06:00`).getUTCDay();
+        const weekend = new Date(`${dateKey}T00:00:00.000Z`).getUTCDay();
         const weekendSurcharge = weekend === 0 || weekend === 6 ? 40 : 0;
         addShowtime.run(movie.id, startsAt, `Hall ${((index + showIndex) % 3) + 1}`,
           index === 0 && timeIndex === 2 ? '3D' : '2D', movie.base_price_kgs + peak + weekendSurcharge);
@@ -259,10 +271,15 @@ function getShowtime(db, showtimeId) {
 function getBooking(db, code, email) {
   const booking = db.prepare(`
     SELECT b.id, b.code, b.customer_name, b.customer_email, b.status, b.total_kgs, b.created_at,
-           s.starts_at, s.screen_name, s.format, m.title AS movie_title
+           s.starts_at, s.screen_name, s.format, m.title AS movie_title,
+           p.provider AS payment_provider, p.method AS payment_method,
+           p.amount_kgs AS payment_amount_kgs, p.currency AS payment_currency,
+           p.status AS payment_status, p.transaction_ref AS payment_reference,
+           p.created_at AS payment_created_at
     FROM bookings b
     JOIN showtimes s ON s.id = b.showtime_id
     JOIN movies m ON m.id = s.movie_id
+    LEFT JOIN booking_payments p ON p.booking_id = b.id
     WHERE b.code = ? AND lower(b.customer_email) = lower(?)
   `).get(code, email);
   if (!booking) return null;
@@ -291,6 +308,16 @@ function getBooking(db, code, email) {
     })),
     totalKgs: booking.total_kgs,
     status: booking.status,
+    payment: booking.payment_reference ? {
+      provider: booking.payment_provider,
+      method: booking.payment_method,
+      status: booking.payment_status,
+      reference: booking.payment_reference,
+      amountKgs: booking.payment_amount_kgs,
+      currency: booking.payment_currency,
+      realCharge: false,
+      createdAt: booking.payment_created_at,
+    } : null,
     createdAt: booking.created_at,
   };
 }
@@ -328,6 +355,16 @@ function createBooking(db, payload) {
   const showtimeId = Number(payload.showtimeId);
   const seats = payload.seats;
 
+  if (payload.paymentMethod !== 'demo') {
+    const error = new Error('Only the clearly marked demo checkout is enabled; no real payment provider is connected.');
+    error.statusCode = 400;
+    throw error;
+  }
+  if (['cardNumber', 'card_number', 'cvv', 'cvc', 'securityCode'].some((key) => key in payload)) {
+    const error = new Error('Demo checkout never collects card details. Remove those fields and try again.');
+    error.statusCode = 400;
+    throw error;
+  }
   if (name.length < 2 || name.length > 80) {
     const error = new Error('Enter your name (2–80 characters).');
     error.statusCode = 400;
@@ -405,6 +442,10 @@ function createBooking(db, payload) {
     const insertSnack = db.prepare(`
       INSERT INTO booking_snacks (booking_id, product_id, quantity, unit_price_kgs) VALUES (?, ?, ?, ?)
     `);
+    const insertPayment = db.prepare(`
+      INSERT INTO booking_payments (booking_id, provider, method, amount_kgs, currency, status, transaction_ref, created_at)
+      VALUES (?, 'demo', 'sandbox_checkout', ?, 'KGS', 'SIMULATED', ?, ?)
+    `);
 
     let bookingId;
     for (let attempt = 0; attempt < 5; attempt += 1) {
@@ -421,6 +462,8 @@ function createBooking(db, payload) {
     for (const snack of snacks) {
       insertSnack.run(bookingId, snack.productId, snack.quantity, productById.get(snack.productId).price_kgs);
     }
+    const paymentReference = `DEMO-${randomBytes(8).toString('hex').toUpperCase()}`;
+    insertPayment.run(bookingId, totalKgs, paymentReference, new Date().toISOString());
     db.exec('COMMIT');
     return getBooking(db, code, email);
   } catch (error) {
@@ -492,7 +535,7 @@ function createAppServer({ databasePath = process.env.DATABASE_PATH || DEFAULT_D
 
     try {
       if (request.method === 'GET' && pathname === '/api/health') {
-        sendJson(response, 200, { status: 'ok', database: 'connected', timeZone: TIME_ZONE });
+        sendJson(response, 200, { status: 'ok', database: 'connected', timeZone: TIME_ZONE, paymentMode: 'demo' });
         return;
       }
 

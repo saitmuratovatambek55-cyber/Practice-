@@ -316,7 +316,7 @@ function updateOrderSummary() {
   byId('orderTotal').textContent = formatMoney(total);
   byId('reserveButton').disabled = !count;
   byId('reserveButton').innerHTML = count
-    ? `Reserve ${count} seat${count === 1 ? '' : 's'} · ${formatMoney(total)} <span aria-hidden="true">→</span>`
+    ? `Demo checkout · ${formatMoney(total)} <span aria-hidden="true">→</span>`
     : 'Choose your seats <span aria-hidden="true">→</span>';
 
   byId('orderAddons').innerHTML = snacks.length
@@ -347,7 +347,7 @@ async function handleBookingSubmit(event) {
   const submit = byId('reserveButton');
   const original = submit.innerHTML;
   submit.disabled = true;
-  submit.textContent = 'Saving your reservation…';
+  submit.textContent = 'Simulating demo payment…';
   showFormError(byId('bookingError'), '');
   const payload = {
     showtimeId: state.selectedShowtime.id,
@@ -355,6 +355,7 @@ async function handleBookingSubmit(event) {
     name: byId('customerName').value.trim(),
     email: byId('customerEmail').value.trim(),
     phone: byId('customerPhone').value.trim(),
+    paymentMethod: 'demo',
     snacks: state.snacks
       .map((snack) => ({ productId: snack.id, quantity: state.snackQuantities.get(snack.id) || 0 }))
       .filter((snack) => snack.quantity > 0),
@@ -399,6 +400,13 @@ function renderTicket(booking) {
   byId('receiptScreen').textContent = booking.screen;
   byId('receiptTotal').textContent = formatMoney(booking.totalKgs);
   byId('receiptCode').textContent = booking.code;
+  const payment = booking.payment;
+  byId('receiptPaymentStatus').textContent = payment?.status === 'SIMULATED'
+    ? 'SIMULATED · NO CHARGE'
+    : 'NO PAYMENT RECORD';
+  byId('receiptPaymentReference').textContent = payment?.reference
+    ? `Test reference · ${payment.reference}`
+    : 'No payment reference stored';
   const snackLines = booking.snacks || [];
   byId('receiptSnacks').hidden = snackLines.length === 0;
   byId('receiptSnacks').innerHTML = snackLines.map((snack) => (

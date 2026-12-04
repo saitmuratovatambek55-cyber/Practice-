@@ -36,6 +36,7 @@ test('health, movie catalogue and upcoming showtimes are served by the app', asy
   const health = await fetch(`${baseUrl}/api/health`).then((response) => response.json());
   assert.equal(health.status, 'ok');
   assert.equal(health.timeZone, 'Asia/Bishkek');
+  assert.equal(health.paymentMode, 'demo');
   assert.equal((await fetch(`${baseUrl}/server.js`)).status, 404);
   assert.equal((await fetch(`${baseUrl}/.git/config`)).status, 404);
   assert.equal((await fetch(`${baseUrl}/server.js`, { method: 'HEAD' })).status, 404);
@@ -63,6 +64,7 @@ test('a booking reserves seats, includes snacks, and can only be looked up with 
   const payload = {
     showtimeId: showtime.id,
     seats: seatLabels,
+    paymentMethod: 'demo',
     name: 'Aida Example',
     email: 'aida@example.com',
     phone: '+996 555 010 010',
@@ -77,6 +79,11 @@ test('a booking reserves seats, includes snacks, and can only be looked up with 
   assert.deepEqual(booking.seats, seatLabels);
   assert.equal(booking.snacks[0].quantity, 2);
   assert.equal(booking.totalKgs, showtime.priceKgs * 2 + snacks[0].priceKgs * 2);
+  assert.equal(booking.payment.provider, 'demo');
+  assert.equal(booking.payment.status, 'SIMULATED');
+  assert.equal(booking.payment.realCharge, false);
+  assert.match(booking.payment.reference, /^DEMO-[A-F0-9]{16}$/);
+  assert.equal('cardDetails' in booking, false);
 
   const duplicateResponse = await fetch(`${baseUrl}/api/bookings`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -91,6 +98,8 @@ test('a booking reserves seats, includes snacks, and can only be looked up with 
   const found = await lookupResponse.json();
   assert.equal(found.booking.code, booking.code);
   assert.equal(found.booking.status, 'CONFIRMED');
+  assert.equal(found.booking.payment.status, 'SIMULATED');
+  assert.equal(found.booking.payment.reference, booking.payment.reference);
 
   const updatedSeats = await fetch(`${baseUrl}/api/showtimes/${showtime.id}/seats`).then((response) => response.json());
   for (const seat of seatLabels) assert.equal(updatedSeats.seats.find((item) => item.label === seat).taken, true);
@@ -103,7 +112,19 @@ test('invalid booking input and malformed dates are rejected cleanly', async (t)
 
   const invalidBooking = await fetch(`${baseUrl}/api/bookings`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ showtimeId: 1, seats: ['Z99'], name: '', email: 'not-an-email' }),
+    body: JSON.stringify({ showtimeId: 1, seats: ['Z99'], paymentMethod: 'demo', name: '', email: 'not-an-email' }),
   });
   assert.equal(invalidBooking.status, 400);
+
+  const cardDataResponse = await fetch(`${baseUrl}/api/bookings`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ paymentMethod: 'demo', cardNumber: '4111111111111111' }),
+  });
+  assert.equal(cardDataResponse.status, 400);
+
+  const realProviderResponse = await fetch(`${baseUrl}/api/bookings`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ paymentMethod: 'stripe' }),
+  });
+  assert.equal(realProviderResponse.status, 400);
 });
