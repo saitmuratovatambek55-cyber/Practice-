@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CINEVERSE — Cinema & Experience</title>
+<style>
+:root{--bg:#0b0b0f;--panel:#15151c;--red:#ef233c;--gold:#ffc857;--text:#f5f5f7;--muted:#a4a4b0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:10;background:#0b0b0feF;border-bottom:1px solid #262630;backdrop-filter:blur(12px)}
+.nav{max-width:1200px;margin:auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:24px;font-weight:900;letter-spacing:2px}.logo span{color:var(--red)}
+nav{display:flex;gap:24px}nav a{color:#ddd;text-decoration:none;font-size:14px}nav a:hover{color:var(--red)}
+.btn{background:var(--red);color:white;border:0;border-radius:9px;padding:12px 18px;font-weight:700;cursor:pointer}.btn:hover{filter:brightness(1.12)}
+.hero{min-height:480px;display:flex;align-items:center;background:linear-gradient(90deg,#0b0b0f 8%,#0b0b0fdd 45%,#0b0b0f22),url('https://images.unsplash.com/photo-1489599849927-2ee91_black?auto=format&fit=crop&w=1800&q=80') center/cover}
+.hero-inner{max-width:1200px;margin:auto;padding:60px 24px;width:100%}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:bold;letter-spacing:3px;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,72px);line-height:1.02;margin:15px 0;max-width:650px}
+.hero p{color:#c6c6ce;max-width:520px;line-height:1.7}
+section{max-width:1200px;margin:auto;padding:54px 24px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:25px}
+h2{font-size:28px;margin:0}.muted{color:var(--muted)}
+.movies{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.movie{background:var(--panel);border:1px solid #24242d;border-radius:14px;overflow:hidden;transition:.2s}
+.movie:hover{transform:translateY(-5px);border-color:#555}
+.poster{height:260px;background-size:cover;background-position:center;position:relative}
+.tag{position:absolute;top:12px;left:12px;background:#0b0b0fcc;padding:7px 10px;border-radius:6px;font-size:11px}
+.movie-info{padding:16px}.movie-info h3{margin:0 0 8px}.meta{font-size:12px;color:var(--muted);margin-bottom:15px}
+.movie-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}.price{color:var(--gold);font-weight:bold}
+.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.product{background:var(--panel);padding:22px;border:1px solid #24242d;border-radius:14px;display:flex;align-items:center;gap:18px}
+.product-icon{font-size:40px;background:#24212a;padding:14px;border-radius:12px}
+.product h3{margin:0 0 7px}.product p{margin:0 0 12px;color:var(--muted);font-size:13px}
+.booking{background:var(--panel);border:1px solid #282832;border-radius:16px;padding:26px}
+.booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+select,input{width:100%;background:#0e0e14;border:1px solid #33333d;color:white;border-radius:8px;padding:12px}
+.screen{height:7px;background:linear-gradient(90deg,transparent,#eee,transparent);border-radius:50%;margin:30px auto 25px;max-width:420px;box-shadow:0 8px 25px #ffffff30}
+.seats{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;max-width:420px;margin:auto}
+.seat{height:30px;border:0;border-radius:7px 7px 3px 3px;background:#353541;cursor:pointer}.seat.selected{background:var(--red)}.seat.taken{background:#777;cursor:not-allowed}
+.legend{display:flex;justify-content:center;gap:20px;color:var(--muted);font-size:12px;margin:18px}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:#353541;margin-right:6px}.legend .sel:before{background:var(--red)}.legend .busy:before{background:#777}
+.booking-summary{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:22px;flex-wrap:wrap}
+footer{border-top:1px solid #25252e;padding:28px 24px;text-align:center;color:var(--muted);font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-card{background:var(--panel);border:1px solid #333;border-radius:16px;padding:28px;max-width:420px;width:100%}.modal-card h2{margin-bottom:15px}.close{float:right;background:none;color:white;border:0;font-size:25px;cursor:pointer}
+@media(max-width:900px){.movies{grid-template-columns:repeat(2,1fr)}.shop-grid{grid-template-columns:1fr 1fr}nav{gap:12px}}
+@media(max-width:600px){.nav{flex-wrap:wrap}.logo{font-size:20px}nav{order:3;width:100%;justify-content:space-between}.hero{min-height:400px}.movies,.shop-grid,.booking-grid{grid-template-columns:1fr}.poster{height:320px}section{padding:38px 18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="logo">CINE<span>VERSE</span></div>
+    <nav><a href="#movies">Movies</a><a href="#shop">Snack Shop</a><a href="#booking">Tickets</a></nav>
+    <a href="#booking"><button class="btn">Book a ticket</button></a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Your movie. Your moment.</div>
+    <h1>Movies are better<br>on the big screen.</h1>
+    <p>Discover the latest blockbusters, choose your perfect seat, and make it a night to remember.</p>
+    <a href="#movies"><button class="btn">Explore movies →</button></a>
+  </div>
+</div>
+
+<section id="movies">
+  <div class="section-head"><div><div class="eyebrow">Now showing</div><h2>Featured Movies</h2></div><span class="muted">Choose your next adventure</span></div>
+  <div class="movies">
+    <article class="movie">
+      <div class="poster" style="background-image:url('https://image.tmdb.org/t/p/w500/8b8R8l9l7k8A0p0p0p0p0p0p0p0.jpg')"><span class="tag">SCI-FI</span></div>
+      <div class="movie-info"><h3>Interstellar Journey</h3><div class="meta">2h 49m · Sci-Fi · 12+</div><div class="movie-bottom"><span class="price">From $8</span><button class="btn book" data-movie="Interstellar Journey">Book</button></div></div>
+    </article>
+    <article class="movie">
+      <div class="poster" style="background-image:url('https://image.tmdb.org/t/p/w500/1E5ba0a0a0a0a0a0a0a0a0a0a0a.jpg')"><span class="tag">ACTION</span></div>
+      <div class="movie-info"><h3>Shadow Protocol</h3><div class="meta">2h 06m · Action · 16+</div><div class="movie-bottom"><span class="price">From $7</span><button class="btn book" data-movie="Shadow Protocol">Book</button></div></div>
+    </article>
+    <article class="movie">
+      <div class="poster" style="background-image:url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=700&q=80')"><span class="tag">ADVENTURE</span></div>
+      <div class="movie-info"><h3>Lost Kingdom</h3><div class="meta">1h 58m · Adventure · 10+</div><div class="movie-bottom"><span class="price">From $6</span><button class="btn book" data-movie="Lost Kingdom">Book</button></div></div>
+    </article>
+    <article class="movie">
+      <div class="poster" style="background-image:url('https://images.unsplash.com/photo-1489599849927-2ee91_black?auto=format&fit=crop&w=700&q=80')"><span class="tag">COMEDY</span></div>
+      <div class="movie-info"><h3>Weekend Chaos</h3><div class="meta">1h 42m · Comedy · 12+</div><div class="movie-bottom"><span class="price">From $5</span><button class="btn book" data-movie="Weekend Chaos">Book</button></div></div>
+    </article>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="section-head"><div><div class="eyebrow">The perfect movie combo</div><h2>Snack Shop</h2></div><span class="muted">Add a little flavor to movie night</span></div>
+  <div class="shop-grid">
+    <div class="product"><div class="product-icon">🍿</div><div><h3>Classic Popcorn</h3><p>Fresh, buttery, and crunchy</p><span class="price">$4</span> <button class="btn add" data-item="Classic Popcorn" data-price="4">Add</button></div></div>
+    <div class="product"><div class="product-icon">🥤</div><div><h3>Cool Drink</h3><p>Your favorite refreshing soda</p><span class="price">$3</span> <button class="btn add" data-item="Cool Drink" data-price="3">Add</button></div></div>
+    <div class="product"><div class="product-icon">🍫</div><div><h3>Chocolate Bar</h3><p>A sweet cinema treat</p><span class="price">$2</span> <button class="btn add" data-item="Chocolate Bar" data-price="2">Add</button></div></div>
+  </div>
+  <p id="cart" class="muted">Your snack cart is empty.</p>
+</section>
+
+<section id="booking">
+  <div class="section-head"><div><div class="eyebrow">Make it yours</div><h2>Book Your Seats</h2></div><span class="muted">Pick a movie and your favorite seats</span></div>
+  <div class="booking">
+    <div class="booking-grid">
+      <div><label for="movieSelect">Movie</label><select id="movieSelect"><option>Interstellar Journey</option><option>Shadow Protocol</option><option>Lost Kingdom</option><option>Weekend Chaos</option></select></div>
+      <div><label for="dateSelect">Date</label><input id="dateSelect" type="date"></div>
+      <div><label for="timeSelect">Showtime</label><select id="timeSelect"><option>12:30 PM</option><option>3:30 PM</option><option>6:30 PM</option><option>9:30 PM</option></select></div>
+      <div><label for="ticketPrice">Ticket price</label><select id="ticketPrice"><option value="8">$8 — Standard</option><option value="12">$12 — Premium</option></select></div>
+    </div>
+    <div class="screen"></div><p style="text-align:center;color:var(--muted);font-size:12px">SCREEN</p>
+    <div class="seats" id="seats"></div>
+    <div class="legend"><span>Available</span><span class="sel">Selected</span><span class="busy">Taken</span></div>
+    <div class="booking-summary"><div><strong id="seatCount">0 seats</strong><p class="muted" id="total">$0 total</p></div><button class="btn" id="checkout">Continue to booking →</button></div>
+  </div>
+</section>
+
+<footer>© 2026 CINEVERSE Cinema · Your movie. Your moment.</footer>
+
+<div class="modal" id="modal"><div class="modal-card"><button class="close" id="close">×</button><div class="eyebrow">Booking summary</div><h2>You're almost there!</h2><p id="summaryText" class="muted"></p><label for="customerName">Your name</label><input id="customerName" placeholder="Enter your name"><br><br><label for="customerEmail">Email</label><input id="customerEmail" type="email" placeholder="you@example.com"><br><br><button class="btn" id="confirm" style="width:100%">Confirm demo booking</button><p class="muted" style="font-size:11px;margin-top:12px">Demo only: no payment or real ticket is issued.</p></div></div>
+
+<script>
+const seatContainer=document.getElementById('seats');
+const selected=new Set();
+const taken=[5,6,14,21,22,31,42];
+for(let i=0;i<48;i++){const b=document.createElement('button');b.className='seat'+(taken.includes(i)?' taken':'');b.title='Seat '+(i+1);if(!taken.includes(i)){b.addEventListener('click',()=>{if(selected.has(i)){selected.delete(i);b.classList.remove('selected')}else{selected.add(i);b.classList.add('selected')}updateTotal()})}seatContainer.appendChild(b)}
+function updateTotal(){const count=selected.size;const price=Number(document.getElementById('ticketPrice').value);document.getElementById('seatCount').textContent=count+' seat'+(count===1?'':'s');document.getElementById('total').textContent='$'+(count*price)+' total'}
+document.getElementById('ticketPrice').addEventListener('change',updateTotal);
+document.querySelectorAll('.book').forEach(b=>b.addEventListener('click',()=>{document.getElementById('movieSelect').value=b.dataset.movie;document.getElementById('booking').scrollIntoView({behavior:'smooth'})}));
+let cart=[],cartTotal=0;
+document.querySelectorAll('.add').forEach(b=>b.addEventListener('click',()=>{cart.push(b.dataset.item);cartTotal+=Number(b.dataset.price);document.getElementById('cart').textContent='Cart: '+cart.join(', ')+' · Total: $'+cartTotal}));
+const modal=document.getElementById('modal');
+document.getElementById('checkout').addEventListener('click',()=>{if(!selected.size){alert('Please select at least one seat.');return}const movie=document.getElementById('movieSelect').value;const date=document.getElementById('dateSelect').value||'Date not selected';const time=document.getElementById('timeSelect').value;const total=selected.size*Number(document.getElementById('ticketPrice').value);document.getElementById('summaryText').textContent=movie+' · '+date+' · '+time+' · Seats '+[...selected].map(n=>n+1).join(', ')+' · Total $'+total;modal.classList.add('open')});
+document.getElementById('close').addEventListener('click',()=>modal.classList.remove('open'));
+document.getElementById('confirm').addEventListener('click',()=>{const name=document.getElementById('customerName').value.trim();const email=document.getElementById('customerEmail').value.trim();if(!name||!email){alert('Please enter your name and email.');return}modal.classList.remove('open');alert('Thanks, '+name+'! Demo booking created. This is not a real ticket.')});
+const dateInput=document.getElementById('dateSelect');dateInput.min=new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
