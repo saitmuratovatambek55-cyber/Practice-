@@ -1,138 +1,172 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CINEVERSE — Cinema & Experience</title>
-<style>
-:root{--bg:#0b0b0f;--panel:#15151c;--red:#ef233c;--gold:#ffc857;--text:#f5f5f7;--muted:#a4a4b0}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
-header{position:sticky;top:0;z-index:10;background:#0b0b0feF;border-bottom:1px solid #262630;backdrop-filter:blur(12px)}
-.nav{max-width:1200px;margin:auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{font-size:24px;font-weight:900;letter-spacing:2px}.logo span{color:var(--red)}
-nav{display:flex;gap:24px}nav a{color:#ddd;text-decoration:none;font-size:14px}nav a:hover{color:var(--red)}
-.btn{background:var(--red);color:white;border:0;border-radius:9px;padding:12px 18px;font-weight:700;cursor:pointer}.btn:hover{filter:brightness(1.12)}
-.hero{min-height:480px;display:flex;align-items:center;background:linear-gradient(90deg,#0b0b0f 8%,#0b0b0fdd 45%,#0b0b0f22),url('https://images.unsplash.com/photo-1489599849927-2ee91_black?auto=format&fit=crop&w=1800&q=80') center/cover}
-.hero-inner{max-width:1200px;margin:auto;padding:60px 24px;width:100%}
-.eyebrow{color:var(--gold);font-size:12px;font-weight:bold;letter-spacing:3px;text-transform:uppercase}
-h1{font-size:clamp(38px,6vw,72px);line-height:1.02;margin:15px 0;max-width:650px}
-.hero p{color:#c6c6ce;max-width:520px;line-height:1.7}
-section{max-width:1200px;margin:auto;padding:54px 24px}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:25px}
-h2{font-size:28px;margin:0}.muted{color:var(--muted)}
-.movies{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.movie{background:var(--panel);border:1px solid #24242d;border-radius:14px;overflow:hidden;transition:.2s}
-.movie:hover{transform:translateY(-5px);border-color:#555}
-.poster{height:260px;background-size:cover;background-position:center;position:relative}
-.tag{position:absolute;top:12px;left:12px;background:#0b0b0fcc;padding:7px 10px;border-radius:6px;font-size:11px}
-.movie-info{padding:16px}.movie-info h3{margin:0 0 8px}.meta{font-size:12px;color:var(--muted);margin-bottom:15px}
-.movie-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}.price{color:var(--gold);font-weight:bold}
-.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.product{background:var(--panel);padding:22px;border:1px solid #24242d;border-radius:14px;display:flex;align-items:center;gap:18px}
-.product-icon{font-size:40px;background:#24212a;padding:14px;border-radius:12px}
-.product h3{margin:0 0 7px}.product p{margin:0 0 12px;color:var(--muted);font-size:13px}
-.booking{background:var(--panel);border:1px solid #282832;border-radius:16px;padding:26px}
-.booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-label{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
-select,input{width:100%;background:#0e0e14;border:1px solid #33333d;color:white;border-radius:8px;padding:12px}
-.screen{height:7px;background:linear-gradient(90deg,transparent,#eee,transparent);border-radius:50%;margin:30px auto 25px;max-width:420px;box-shadow:0 8px 25px #ffffff30}
-.seats{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;max-width:420px;margin:auto}
-.seat{height:30px;border:0;border-radius:7px 7px 3px 3px;background:#353541;cursor:pointer}.seat.selected{background:var(--red)}.seat.taken{background:#777;cursor:not-allowed}
-.legend{display:flex;justify-content:center;gap:20px;color:var(--muted);font-size:12px;margin:18px}
-.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:#353541;margin-right:6px}.legend .sel:before{background:var(--red)}.legend .busy:before{background:#777}
-.booking-summary{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:22px;flex-wrap:wrap}
-footer{border-top:1px solid #25252e;padding:28px 24px;text-align:center;color:var(--muted);font-size:13px}
-.modal{display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-card{background:var(--panel);border:1px solid #333;border-radius:16px;padding:28px;max-width:420px;width:100%}.modal-card h2{margin-bottom:15px}.close{float:right;background:none;color:white;border:0;font-size:25px;cursor:pointer}
-@media(max-width:900px){.movies{grid-template-columns:repeat(2,1fr)}.shop-grid{grid-template-columns:1fr 1fr}nav{gap:12px}}
-@media(max-width:600px){.nav{flex-wrap:wrap}.logo{font-size:20px}nav{order:3;width:100%;justify-content:space-between}.hero{min-height:400px}.movies,.shop-grid,.booking-grid{grid-template-columns:1fr}.poster{height:320px}section{padding:38px 18px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10130f">
+  <meta name="description" content="Pick a film, find your seats and make tonight a movie night at TAMASHA Cinema in Bishkek.">
+  <title>TAMASHA Cinema — Big screen, Bishkek nights</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
 </head>
 <body>
-<header>
-  <div class="nav">
-    <div class="logo">CINE<span>VERSE</span></div>
-    <nav><a href="#movies">Movies</a><a href="#shop">Snack Shop</a><a href="#booking">Tickets</a></nav>
-    <a href="#booking"><button class="btn">Book a ticket</button></a>
-  </div>
-</header>
-
-<div class="hero">
-  <div class="hero-inner">
-    <div class="eyebrow">Your movie. Your moment.</div>
-    <h1>Movies are better<br>on the big screen.</h1>
-    <p>Discover the latest blockbusters, choose your perfect seat, and make it a night to remember.</p>
-    <a href="#movies"><button class="btn">Explore movies →</button></a>
-  </div>
-</div>
-
-<section id="movies">
-  <div class="section-head"><div><div class="eyebrow">Now showing</div><h2>Featured Movies</h2></div><span class="muted">Choose your next adventure</span></div>
-  <div class="movies">
-    <article class="movie">
-      <div class="poster" style="background-image:url('https://image.tmdb.org/t/p/w500/8b8R8l9l7k8A0p0p0p0p0p0p0p0.jpg')"><span class="tag">SCI-FI</span></div>
-      <div class="movie-info"><h3>Interstellar Journey</h3><div class="meta">2h 49m · Sci-Fi · 12+</div><div class="movie-bottom"><span class="price">From $8</span><button class="btn book" data-movie="Interstellar Journey">Book</button></div></div>
-    </article>
-    <article class="movie">
-      <div class="poster" style="background-image:url('https://image.tmdb.org/t/p/w500/1E5ba0a0a0a0a0a0a0a0a0a0a0a.jpg')"><span class="tag">ACTION</span></div>
-      <div class="movie-info"><h3>Shadow Protocol</h3><div class="meta">2h 06m · Action · 16+</div><div class="movie-bottom"><span class="price">From $7</span><button class="btn book" data-movie="Shadow Protocol">Book</button></div></div>
-    </article>
-    <article class="movie">
-      <div class="poster" style="background-image:url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=700&q=80')"><span class="tag">ADVENTURE</span></div>
-      <div class="movie-info"><h3>Lost Kingdom</h3><div class="meta">1h 58m · Adventure · 10+</div><div class="movie-bottom"><span class="price">From $6</span><button class="btn book" data-movie="Lost Kingdom">Book</button></div></div>
-    </article>
-    <article class="movie">
-      <div class="poster" style="background-image:url('https://images.unsplash.com/photo-1489599849927-2ee91_black?auto=format&fit=crop&w=700&q=80')"><span class="tag">COMEDY</span></div>
-      <div class="movie-info"><h3>Weekend Chaos</h3><div class="meta">1h 42m · Comedy · 12+</div><div class="movie-bottom"><span class="price">From $5</span><button class="btn book" data-movie="Weekend Chaos">Book</button></div></div>
-    </article>
-  </div>
-</section>
-
-<section id="shop">
-  <div class="section-head"><div><div class="eyebrow">The perfect movie combo</div><h2>Snack Shop</h2></div><span class="muted">Add a little flavor to movie night</span></div>
-  <div class="shop-grid">
-    <div class="product"><div class="product-icon">🍿</div><div><h3>Classic Popcorn</h3><p>Fresh, buttery, and crunchy</p><span class="price">$4</span> <button class="btn add" data-item="Classic Popcorn" data-price="4">Add</button></div></div>
-    <div class="product"><div class="product-icon">🥤</div><div><h3>Cool Drink</h3><p>Your favorite refreshing soda</p><span class="price">$3</span> <button class="btn add" data-item="Cool Drink" data-price="3">Add</button></div></div>
-    <div class="product"><div class="product-icon">🍫</div><div><h3>Chocolate Bar</h3><p>A sweet cinema treat</p><span class="price">$2</span> <button class="btn add" data-item="Chocolate Bar" data-price="2">Add</button></div></div>
-  </div>
-  <p id="cart" class="muted">Your snack cart is empty.</p>
-</section>
-
-<section id="booking">
-  <div class="section-head"><div><div class="eyebrow">Make it yours</div><h2>Book Your Seats</h2></div><span class="muted">Pick a movie and your favorite seats</span></div>
-  <div class="booking">
-    <div class="booking-grid">
-      <div><label for="movieSelect">Movie</label><select id="movieSelect"><option>Interstellar Journey</option><option>Shadow Protocol</option><option>Lost Kingdom</option><option>Weekend Chaos</option></select></div>
-      <div><label for="dateSelect">Date</label><input id="dateSelect" type="date"></div>
-      <div><label for="timeSelect">Showtime</label><select id="timeSelect"><option>12:30 PM</option><option>3:30 PM</option><option>6:30 PM</option><option>9:30 PM</option></select></div>
-      <div><label for="ticketPrice">Ticket price</label><select id="ticketPrice"><option value="8">$8 — Standard</option><option value="12">$12 — Premium</option></select></div>
+  <div class="topline"><span class="topline-dot"></span> BISHKEK, KYRGYZSTAN <span class="topline-divider">/</span> YOUR NEXT MOVIE NIGHT STARTS HERE</div>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#home" aria-label="TAMASHA Cinema home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none"><path d="M17 2.5 20.8 13l10.7 4-10.7 3.8L17 31.5 13.2 20.8 2.5 17l10.7-4L17 2.5Z" fill="currentColor"/><circle cx="17" cy="17" r="3.3" fill="#10130f"/></svg></span>
+        <span class="brand-name">TAMASHA<span class="brand-sub">CINEMA · BISHKEK</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#films">Films</a>
+        <a href="#tickets">Showtimes</a>
+        <a href="#snacks">Snacks</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="link-button" type="button" id="openLookup">Find my booking</button>
+        <a class="button button-small" href="#tickets">Get tickets <span aria-hidden="true">↗</span></a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
     </div>
-    <div class="screen"></div><p style="text-align:center;color:var(--muted);font-size:12px">SCREEN</p>
-    <div class="seats" id="seats"></div>
-    <div class="legend"><span>Available</span><span class="sel">Selected</span><span class="busy">Taken</span></div>
-    <div class="booking-summary"><div><strong id="seatCount">0 seats</strong><p class="muted" id="total">$0 total</p></div><button class="btn" id="checkout">Continue to booking →</button></div>
-  </div>
-</section>
+  </header>
 
-<footer>© 2026 CINEVERSE Cinema · Your movie. Your moment.</footer>
+  <main id="home">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-inner page-width">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-star">✳</span> A little closer to the big screen</div>
+          <h1 id="heroTitle">Tonight has a<br><em>better story.</em></h1>
+          <p>Pick a film, find your favorite seats and settle in. Your next great night out is right here in Bishkek.</p>
+          <div class="hero-actions">
+            <a class="button" href="#films">Explore films <span aria-hidden="true">↘</span></a>
+            <a class="text-link" href="#tickets">See today's showtimes <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="hero-local"><span class="local-mark" aria-hidden="true">✦</span><span><strong>Made for movie people.</strong><br><span>Bishkek, we're saving you a seat.</span></span></div>
+        </div>
+        <div class="hero-feature" aria-label="Featured film">
+          <div class="hero-card-label"><span class="live-dot"></span> TONIGHT'S PICK <span class="hero-index">01 / <span id="featuredCount">05</span></span></div>
+          <div class="hero-poster art-orbit" id="heroPoster" aria-hidden="true">
+            <div class="hero-poster-sun"></div><div class="hero-poster-orbit hero-poster-orbit-one"></div><div class="hero-poster-orbit hero-poster-orbit-two"></div>
+            <div class="hero-poster-copy"><span class="poster-kicker" id="heroGenre">SCI-FI · ADVENTURE</span><strong id="heroMovie">Beyond<br>the Orbit</strong><span class="poster-rule"></span><small>ONE NIGHT. INFINITE WORLDS.</small></div>
+            <span class="hero-poster-number">T / 01</span>
+          </div>
+          <div class="hero-card-footer"><span>Now showing</span><a href="#tickets" id="featuredLink">Find a showtime <span aria-hidden="true">↗</span></a></div>
+          <div class="hero-sticker" aria-hidden="true"><span>YOUR<br>SEAT IS<br><b>WAITING</b></span><span class="sticker-star">✳</span></div>
+        </div>
+      </div>
+      <div class="hero-bottom page-width"><span>GOOD STORIES<br>LOOK BETTER HERE</span><div class="hero-line"></div><span class="hero-scroll">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span></div>
+    </section>
 
-<div class="modal" id="modal"><div class="modal-card"><button class="close" id="close">×</button><div class="eyebrow">Booking summary</div><h2>You're almost there!</h2><p id="summaryText" class="muted"></p><label for="customerName">Your name</label><input id="customerName" placeholder="Enter your name"><br><br><label for="customerEmail">Email</label><input id="customerEmail" type="email" placeholder="you@example.com"><br><br><button class="btn" id="confirm" style="width:100%">Confirm demo booking</button><p class="muted" style="font-size:11px;margin-top:12px">Demo only: no payment or real ticket is issued.</p></div></div>
+    <section class="films-section page-width section-space" id="films" aria-labelledby="filmsTitle">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="section-count">01</span> CURTAIN UP</div><h2 id="filmsTitle">On the big screen<span class="heading-period">.</span></h2></div>
+        <p class="section-aside">A little something for<br>every kind of night.</p>
+      </div>
+      <div class="filter-row">
+        <p class="filter-label"><span class="live-dot"></span> NOW SHOWING</p>
+        <div class="filter-tools"><label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">Search films</span><input id="movieSearch" type="search" placeholder="Find a film" autocomplete="off"></label><div class="filter-chips" id="genreFilters" aria-label="Filter films by genre"><button class="filter-chip active" type="button" data-genre="all">All films</button></div></div>
+      </div>
+      <div class="movie-grid" id="movieGrid" aria-live="polite"><div class="loading-state">Finding the good stuff <span class="loading-dots">···</span></div></div>
+      <div class="empty-state" id="emptyFilms" hidden><span>Nothing on this reel.</span><p>Try another title or genre.</p></div>
+    </section>
 
-<script>
-const seatContainer=document.getElementById('seats');
-const selected=new Set();
-const taken=[5,6,14,21,22,31,42];
-for(let i=0;i<48;i++){const b=document.createElement('button');b.className='seat'+(taken.includes(i)?' taken':'');b.title='Seat '+(i+1);if(!taken.includes(i)){b.addEventListener('click',()=>{if(selected.has(i)){selected.delete(i);b.classList.remove('selected')}else{selected.add(i);b.classList.add('selected')}updateTotal()})}seatContainer.appendChild(b)}
-function updateTotal(){const count=selected.size;const price=Number(document.getElementById('ticketPrice').value);document.getElementById('seatCount').textContent=count+' seat'+(count===1?'':'s');document.getElementById('total').textContent='$'+(count*price)+' total'}
-document.getElementById('ticketPrice').addEventListener('change',updateTotal);
-document.querySelectorAll('.book').forEach(b=>b.addEventListener('click',()=>{document.getElementById('movieSelect').value=b.dataset.movie;document.getElementById('booking').scrollIntoView({behavior:'smooth'})}));
-let cart=[],cartTotal=0;
-document.querySelectorAll('.add').forEach(b=>b.addEventListener('click',()=>{cart.push(b.dataset.item);cartTotal+=Number(b.dataset.price);document.getElementById('cart').textContent='Cart: '+cart.join(', ')+' · Total: $'+cartTotal}));
-const modal=document.getElementById('modal');
-document.getElementById('checkout').addEventListener('click',()=>{if(!selected.size){alert('Please select at least one seat.');return}const movie=document.getElementById('movieSelect').value;const date=document.getElementById('dateSelect').value||'Date not selected';const time=document.getElementById('timeSelect').value;const total=selected.size*Number(document.getElementById('ticketPrice').value);document.getElementById('summaryText').textContent=movie+' · '+date+' · '+time+' · Seats '+[...selected].map(n=>n+1).join(', ')+' · Total $'+total;modal.classList.add('open')});
-document.getElementById('close').addEventListener('click',()=>modal.classList.remove('open'));
-document.getElementById('confirm').addEventListener('click',()=>{const name=document.getElementById('customerName').value.trim();const email=document.getElementById('customerEmail').value.trim();if(!name||!email){alert('Please enter your name and email.');return}modal.classList.remove('open');alert('Thanks, '+name+'! Demo booking created. This is not a real ticket.')});
-const dateInput=document.getElementById('dateSelect');dateInput.min=new Date().toISOString().split('T')[0];
-</script>
+    <section class="tickets-section" id="tickets" aria-labelledby="ticketsTitle">
+      <div class="page-width section-space">
+        <div class="section-heading ticket-heading">
+          <div><div class="eyebrow"><span class="section-count">02</span> YOUR NIGHT, YOUR WAY</div><h2 id="ticketsTitle">Pick a screening<span class="heading-period">.</span></h2></div>
+          <p class="section-aside">The best seat in the house<br>is the one you choose.</p>
+        </div>
+        <div class="schedule-card">
+          <div class="schedule-controls">
+            <div class="control-block movie-control"><label for="movieSelect">THE FILM</label><div class="select-wrap"><select id="movieSelect" aria-label="Choose a film"><option>Loading films…</option></select><span aria-hidden="true">⌄</span></div></div>
+            <div class="control-block date-control"><span class="control-label">THE DAY</span><div class="date-strip" id="dateStrip" role="group" aria-label="Choose a date"></div></div>
+          </div>
+          <div class="screening-block">
+            <div class="screening-heading"><div><span class="control-label">AVAILABLE SHOWTIMES</span><p id="showtimeCaption">Choose a day to see what's on.</p></div><span class="timezone-note">ALL TIMES · BISHKEK (UTC+6)</span></div>
+            <div class="showtime-list" id="showtimeList" aria-live="polite"><div class="loading-state">Checking the schedule <span class="loading-dots">···</span></div></div>
+          </div>
+          <div class="seat-flow" id="seatFlow" hidden>
+            <div class="seat-flow-top"><div><span class="control-label">MAKE YOUR PICK</span><h3>Select your seats</h3><p id="seatShowtimeDetail">Choose your favorite spots in the house.</p></div><button class="quiet-button" type="button" id="changeShowtime">← Change screening</button></div>
+            <div class="booking-layout">
+              <div class="seat-map-panel">
+                <div class="seat-map-heading"><span>SCREEN</span><span class="screen-hint">All seats are the same price for this screening</span></div>
+                <div class="cinema-screen"><span>YOU ARE HERE</span></div>
+                <div class="seat-map" id="seatMap" aria-label="Seat selection"></div>
+                <div class="seat-legend"><span><i class="legend-seat available"></i> Available</span><span><i class="legend-seat chosen"></i> Your pick</span><span><i class="legend-seat occupied"></i> Taken</span></div>
+                <p class="seat-help">Tap up to 10 seats. Need a little extra legroom? Front row is closest to the screen.</p>
+              </div>
+              <aside class="checkout-panel" aria-label="Demo checkout and reservation details">
+                <div class="checkout-top"><span class="control-label">YOUR RESERVATION</span><span class="checkout-step">02 <span>/ 02</span></span></div>
+                <div class="selection-summary"><div><strong id="selectedSeatCount">No seats yet</strong><span id="selectedSeatNames">Choose seats from the map.</span></div><strong class="price-value" id="ticketSubtotal">0 сом</strong></div>
+                <div class="order-addons" id="orderAddons"><span class="addon-empty">Snacks can be added below.</span></div>
+                <div class="summary-total"><span>Total · demo checkout</span><strong id="orderTotal">0 сом</strong></div>
+                <div class="payment-choice" aria-label="Demo payment method">
+                  <div class="payment-choice-head"><span class="payment-choice-mark" aria-hidden="true">✳</span><span class="payment-choice-copy"><strong>Demo payment</strong><small>Sandbox checkout · no real charge</small></span><span class="demo-pill">TEST MODE</span></div>
+                  <p>No card details are collected or stored. This only simulates a successful payment.</p>
+                </div>
+                <form id="bookingForm" class="booking-form">
+                  <label for="customerName">YOUR NAME<input id="customerName" name="name" type="text" autocomplete="name" maxlength="80" placeholder="How should we address you?" required></label>
+                  <label for="customerEmail">EMAIL ADDRESS<input id="customerEmail" name="email" type="email" autocomplete="email" maxlength="160" placeholder="you@example.com" required></label>
+                  <label for="customerPhone">PHONE <span class="optional">OPTIONAL</span><input id="customerPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="For a booking update"></label>
+                  <p class="form-note">Test checkout only · No money will be charged.</p>
+                  <button class="button button-submit" id="reserveButton" type="submit" disabled>Choose your seats <span aria-hidden="true">→</span></button>
+                  <p class="form-error" id="bookingError" role="alert" hidden></p>
+                </form>
+              </aside>
+            </div>
+          </div>
+          <div class="schedule-foot"><span><i class="footer-spark" aria-hidden="true">✳</i> Pick your film. We'll take it from here.</span><span>UP TO 10 SEATS PER RESERVATION</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="snacks-section page-width section-space" id="snacks" aria-labelledby="snacksTitle">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="section-count">03</span> THE GOOD STUFF</div><h2 id="snacksTitle">A little more <em>butter.</em></h2></div>
+        <p class="section-aside">A movie night isn't quite<br>complete without a treat.</p>
+      </div>
+      <div class="snack-grid" id="snackGrid"><div class="loading-state">Getting the snacks ready <span class="loading-dots">···</span></div></div>
+      <div class="snack-note"><span class="snack-note-icon">✳</span><p><strong>Good things travel together.</strong><br>Add your treats now and we'll include them with your ticket reservation.</p><a href="#tickets">Back to my seats <span aria-hidden="true">↑</span></a></div>
+    </section>
+
+    <section class="local-banner" aria-label="TAMASHA Cinema in Bishkek">
+      <div class="page-width local-banner-inner"><span class="local-banner-symbol" aria-hidden="true">✳</span><div><span class="eyebrow">FROM BISHKEK, WITH LOVE</span><h2>Some nights deserve<br>a bigger screen.</h2></div><a class="button button-light" href="#tickets">Let's make a night of it <span aria-hidden="true">↗</span></a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="page-width footer-main"><a class="brand footer-brand" href="#home" aria-label="TAMASHA Cinema home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none"><path d="M17 2.5 20.8 13l10.7 4-10.7 3.8L17 31.5 13.2 20.8 2.5 17l10.7-4L17 2.5Z" fill="currentColor"/><circle cx="17" cy="17" r="3.3" fill="#10130f"/></svg></span><span class="brand-name">TAMASHA<span class="brand-sub">CINEMA · BISHKEK</span></span></a><p>Good stories look better here.</p><nav aria-label="Footer navigation"><a href="#films">Films</a><a href="#tickets">Showtimes</a><a href="#snacks">Snacks</a><button class="footer-lookup" type="button" id="footerLookup">Find my booking</button></nav></div><div class="page-width footer-bottom"><span>© <span id="yearNow">2026</span> TAMASHA Cinema</span><span>BISHKEK · KYRGYZSTAN <span class="footer-spark">✳</span> MADE FOR MOVIE PEOPLE</span></div></footer>
+
+  <dialog class="dialog lookup-dialog" id="lookupDialog" aria-labelledby="lookupTitle">
+    <button class="dialog-close" type="button" data-close-lookup aria-label="Close">×</button>
+    <div class="eyebrow"><span class="section-count">✳</span> YOUR PLANS, RIGHT HERE</div>
+    <h2 id="lookupTitle">Find your booking<span class="heading-period">.</span></h2>
+    <p class="dialog-intro">Enter the confirmation code and the email address used when you booked.</p>
+    <form id="lookupForm" class="lookup-form">
+      <label for="lookupCode">CONFIRMATION CODE<input id="lookupCode" name="code" type="text" autocomplete="off" placeholder="TM-1A2B3C4D5E6F7890" required></label>
+      <label for="lookupEmail">EMAIL ADDRESS<input id="lookupEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+      <button class="button button-submit" type="submit" id="lookupSubmit">Look up booking <span aria-hidden="true">→</span></button>
+      <p class="form-error" id="lookupError" role="alert" hidden></p>
+    </form>
+    <p class="dialog-footnote">Your booking details are only shown when both details match.</p>
+  </dialog>
+
+  <dialog class="dialog ticket-dialog" id="ticketDialog" aria-labelledby="ticketHeading">
+    <button class="dialog-close" type="button" data-close-ticket aria-label="Close">×</button>
+    <div class="ticket-success"><span class="success-icon" aria-hidden="true">✓</span><div><div class="eyebrow">THAT'S A GOOD PLAN</div><h2 id="ticketHeading">You're on the list<span class="heading-period">.</span></h2></div></div>
+    <p class="dialog-intro">Your reservation is saved. This test checkout simulates success; no money was charged.</p>
+    <div class="ticket-receipt" id="ticketReceipt">
+      <div class="receipt-top"><span>TAMASHA <small>CINEMA · BISHKEK</small></span><span class="receipt-status" id="receiptStatus">CONFIRMED</span></div>
+      <div class="receipt-movie"><span class="receipt-label">THE FILM</span><strong id="receiptMovie">—</strong><span id="receiptScreening">—</span></div>
+      <div class="receipt-grid"><div><span class="receipt-label">SEATS</span><strong id="receiptSeats">—</strong></div><div><span class="receipt-label">SCREEN</span><strong id="receiptScreen">—</strong></div></div>
+      <div class="receipt-snacks" id="receiptSnacks" hidden></div>
+      <div class="receipt-total"><span>TOTAL · DEMO ONLY</span><strong id="receiptTotal">—</strong></div>
+      <div class="receipt-payment-row"><div><span class="receipt-label">PAYMENT STATUS</span><strong id="receiptPaymentStatus">SIMULATED · NO CHARGE</strong><small id="receiptPaymentReference">No card details collected</small></div><span class="demo-pill">TEST MODE</span></div>
+      <div class="receipt-code-row"><div><span class="receipt-label">CONFIRMATION CODE</span><strong id="receiptCode">—</strong></div><div class="receipt-star" aria-hidden="true">✳</div></div>
+    </div>
+    <p class="ticket-notice">Test payment only · No money was charged. Keep your booking code and show it at the cinema.</p>
+    <div class="ticket-actions"><button class="button button-submit" type="button" id="printTicket">Print this confirmation <span aria-hidden="true">↗</span></button><button class="quiet-button" type="button" data-close-ticket>Close</button></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
