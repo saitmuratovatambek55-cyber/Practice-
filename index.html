@@ -95,11 +95,15 @@
                 <div class="seat-legend"><span><i class="legend-seat available"></i> Available</span><span><i class="legend-seat chosen"></i> Your pick</span><span><i class="legend-seat occupied"></i> Taken</span></div>
                 <p class="seat-help">Tap up to 10 seats. Need a little extra legroom? Front row is closest to the screen.</p>
               </div>
-              <aside class="checkout-panel" aria-label="Reservation details">
-                <div class="checkout-top"><span class="control-label">YOUR RESERVATION</span><span class="checkout-step">01 <span>/ 02</span></span></div>
+              <aside class="checkout-panel" aria-label="Demo checkout and reservation details">
+                <div class="checkout-top"><span class="control-label">YOUR RESERVATION</span><span class="checkout-step">02 <span>/ 02</span></span></div>
                 <div class="selection-summary"><div><strong id="selectedSeatCount">No seats yet</strong><span id="selectedSeatNames">Choose seats from the map.</span></div><strong class="price-value" id="ticketSubtotal">0 сом</strong></div>
                 <div class="order-addons" id="orderAddons"><span class="addon-empty">Snacks can be added below.</span></div>
-                <div class="summary-total"><span>Estimated total</span><strong id="orderTotal">0 сом</strong></div>
+                <div class="summary-total"><span>Total · demo checkout</span><strong id="orderTotal">0 сом</strong></div>
+                <div class="payment-choice" aria-label="Demo payment method">
+                  <div class="payment-choice-head"><span class="payment-choice-mark" aria-hidden="true">✳</span><span class="payment-choice-copy"><strong>Demo payment</strong><small>Sandbox checkout · no real charge</small></span><span class="demo-pill">TEST MODE</span></div>
+                  <p>No card details are collected or stored. This only simulates a successful payment.</p>
+                </div>
                 <form id="bookingForm" class="booking-form">
                   <label for="customerName">YOUR NAME<input id="customerName" name="name" type="text" autocomplete="name" maxlength="80" placeholder="How should we address you?" required></label>
                   <label for="customerEmail">EMAIL ADDRESS<input id="customerEmail" name="email" type="email" autocomplete="email" maxlength="160" placeholder="you@example.com" required></label>
@@ -149,16 +153,17 @@
   <dialog class="dialog ticket-dialog" id="ticketDialog" aria-labelledby="ticketHeading">
     <button class="dialog-close" type="button" data-close-ticket aria-label="Close">×</button>
     <div class="ticket-success"><span class="success-icon" aria-hidden="true">✓</span><div><div class="eyebrow">THAT'S A GOOD PLAN</div><h2 id="ticketHeading">You're on the list<span class="heading-period">.</span></h2></div></div>
-    <p class="dialog-intro">Your reservation is saved. Keep this confirmation handy when you arrive.</p>
+    <p class="dialog-intro">Your reservation is saved. This test checkout simulates success; no money was charged.</p>
     <div class="ticket-receipt" id="ticketReceipt">
       <div class="receipt-top"><span>TAMASHA <small>CINEMA · BISHKEK</small></span><span class="receipt-status" id="receiptStatus">CONFIRMED</span></div>
       <div class="receipt-movie"><span class="receipt-label">THE FILM</span><strong id="receiptMovie">—</strong><span id="receiptScreening">—</span></div>
       <div class="receipt-grid"><div><span class="receipt-label">SEATS</span><strong id="receiptSeats">—</strong></div><div><span class="receipt-label">SCREEN</span><strong id="receiptScreen">—</strong></div></div>
       <div class="receipt-snacks" id="receiptSnacks" hidden></div>
-      <div class="receipt-total"><span>TOTAL · ESTIMATED</span><strong id="receiptTotal">—</strong></div>
+      <div class="receipt-total"><span>TOTAL · DEMO ONLY</span><strong id="receiptTotal">—</strong></div>
+      <div class="receipt-payment-row"><div><span class="receipt-label">PAYMENT STATUS</span><strong id="receiptPaymentStatus">SIMULATED · NO CHARGE</strong><small id="receiptPaymentReference">No card details collected</small></div><span class="demo-pill">TEST MODE</span></div>
       <div class="receipt-code-row"><div><span class="receipt-label">CONFIRMATION CODE</span><strong id="receiptCode">—</strong></div><div class="receipt-star" aria-hidden="true">✳</div></div>
     </div>
-    <p class="ticket-notice">Reservation only · No payment was taken online. Show your confirmation code at the cinema.</p>
+    <p class="ticket-notice">Test payment only · No money was charged. Keep your booking code and show it at the cinema.</p>
     <div class="ticket-actions"><button class="button button-submit" type="button" id="printTicket">Print this confirmation <span aria-hidden="true">↗</span></button><button class="quiet-button" type="button" data-close-ticket>Close</button></div>
   </dialog>
 

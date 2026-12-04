@@ -401,7 +401,7 @@ h1, h2, h3, p { margin-top: 0; }
   .schedule-controls { grid-template-columns: 1fr; gap: 20px; }
   .booking-layout { grid-template-columns: 1fr; }
   .checkout-panel { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; align-items: start; }
-  .checkout-top, .selection-summary, .order-addons, .summary-total { grid-column: 1 / -1; }
+  .checkout-top, .selection-summary, .order-addons, .summary-total, .payment-choice { grid-column: 1 / -1; }
   .booking-form { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; }
   .booking-form label:nth-child(3), .booking-form .form-note, .booking-form .button-submit, .booking-form .form-error { grid-column: 1 / -1; }
   .snack-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }

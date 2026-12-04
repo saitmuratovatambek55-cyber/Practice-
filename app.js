@@ -369,10 +369,12 @@ async function handleBookingSubmit(event) {
     byId('bookingForm').reset();
     renderSnackGrid();
     updateOrderSummary();
-    const refresh = await api(`/api/showtimes/${state.selectedShowtime.id}/seats`);
-    renderSeatMap(refresh.seats);
-    state.selectedShowtime = { ...state.selectedShowtime, seatsRemaining: refresh.showtime.seatsRemaining };
-    renderShowtimes();
+    try {
+      const refresh = await api(`/api/showtimes/${state.selectedShowtime.id}/seats`);
+      renderSeatMap(refresh.seats);
+      state.selectedShowtime = { ...state.selectedShowtime, seatsRemaining: refresh.showtime.seatsRemaining };
+      renderShowtimes();
+    } catch { /* The reservation is already saved; do not invite a duplicate submission. */ }
     byId('ticketDialog').showModal();
   } catch (error) {
     showFormError(byId('bookingError'), error.message);
