@@ -37,4 +37,7 @@ class H(SimpleHTTPRequestHandler):
    return self.js(x,201)
   except Exception as e:return self.js({'error':str(e)},400)
 if __name__=='__main__':
- init_db(); print('Serving http://0.0.0.0:8000'); ThreadingHTTPServer(('0.0.0.0',8000),H).serve_forever()
+ init_db()
+ port = int(os.environ.get('PORT', '8000'))
+ print(f'Serving on 0.0.0.0:{port}')
+ ThreadingHTTPServer(('0.0.0.0', port), H).serve_forever()
