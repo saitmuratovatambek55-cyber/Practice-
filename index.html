@@ -1,6 +1,119 @@
-<!doctype html><html lang="ky"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kino KG — 60FPS кино каталогу</title><style>
-:root{--bg:#111214;--panel:#1a1b1e;--muted:#a7a8ac;--accent:#e4bd70;--text:#f4f4f1}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Arial, sans-serif}header{height:70px;background:#151618;border-bottom:1px solid #ffffff12;display:flex;align-items:center;gap:32px;padding:0 max(calc((100vw - 1200px)/2),24px);position:sticky;top:0;z-index:5}.logo{font-size:20px;font-weight:900;white-space:nowrap}.logo b{color:var(--accent)}nav{display:flex;gap:24px;flex:1}a{color:inherit;text-decoration:none}nav a,.muted{color:#c3c4c6}nav a:hover{color:var(--accent)}.right{display:flex;gap:10px;align-items:center}input,select{background:#222327;color:white;border:1px solid #ffffff20;padding:10px 12px;border-radius:6px}.search{width:190px}.wrap{max-width:1200px;margin:auto;padding:0 24px}.hero{min-height:390px;padding:66px 0 44px;background:linear-gradient(90deg,#111214 0%,#111214ed 40%,#11121455 100%),url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1800&q=85') center 47%/cover}.label{font-size:12px;color:var(--accent);font-weight:bold;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.05;margin:16px 0;max-width:640px}.hero p{max-width:630px;color:#c7c8ca;font-size:16px}.badges{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}.badge{font-size:12px;background:#ffffff12;padding:7px 11px;border-radius:4px;color:#e0e0e2}.button{display:inline-block;background:var(--accent);color:#171717;padding:11px 16px;border:0;border-radius:5px;font-weight:bold;cursor:pointer}.quick{display:flex;gap:10px;padding:22px 0 0}.quick a{padding:9px 15px;background:#ffffff0c;border:1px solid #ffffff12;border-radius:5px;font-size:14px}.quick a:hover{border-color:var(--accent)}.stats{display:flex;gap:42px;border-bottom:1px solid #ffffff16;padding:23px 0;color:var(--muted)}.stats strong{display:block;color:white;font-size:20px}.section{padding:38px 0}.head{display:flex;align-items:end;justify-content:space-between;margin-bottom:20px}.head h2{font-size:25px;margin:4px 0}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}.tab{padding:8px 13px;background:#1b1c20;border:1px solid #ffffff15;color:#d2d2d2;border-radius:5px;cursor:pointer}.tab.active,.tab:hover{background:var(--accent);color:#171717;border-color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}.card{background:var(--panel);border:1px solid #ffffff10;border-radius:7px;overflow:hidden;transition:.18s}.card:hover{transform:translateY(-4px);border-color:#e4bd7080}.poster{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;background:#27282b}.body{padding:12px}.title{font-weight:700;font-size:15px;line-height:1.3;min-height:40px}.genre{font-size:11px;color:var(--accent);margin:7px 0 4px}.desc{color:var(--muted);font-size:12px;min-height:52px}.meta{border-top:1px solid #ffffff12;padding-top:8px;display:flex;justify-content:space-between;color:#b7b7b9;font-size:12px}.why{border-top:1px solid #ffffff12;background:#17181b;padding:38px 0}.whygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.whybox{background:#1c1d20;padding:18px;border-radius:7px}.whybox h3{font-size:15px;margin:0 0 6px}.whybox p{font-size:13px;color:var(--muted);margin:0}.footer{border-top:1px solid #ffffff18;padding:24px 0;color:var(--muted);font-size:13px;display:flex;justify-content:space-between}.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:9}.modal.open{display:flex}.box{width:min(700px,100%);max-height:90vh;overflow:auto;background:#1b1c20;padding:22px;border-radius:10px}.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form input,.form textarea{width:100%}.form textarea{min-height:72px}.wide{grid-column:1/-1}.close{float:right;background:none;border:0;color:white;font-size:24px;cursor:pointer}.status{color:var(--accent)}@media(max-width:950px){.grid{grid-template-columns:repeat(3,1fr)}header{gap:16px}nav{gap:12px}.search{width:145px}}@media(max-width:650px){header{padding:10px 16px;height:auto;flex-wrap:wrap}.right{margin-left:auto}.search{width:125px}nav{order:3;flex-basis:100%;justify-content:space-between;font-size:13px}.wrap{padding:0 16px}.hero{padding:48px 0 32px}.stats{gap:20px;font-size:12px}.stats strong{font-size:17px}.grid{grid-template-columns:repeat(2,1fr);gap:11px}.body{padding:10px}.desc{display:none}.whygrid{grid-template-columns:1fr 1fr}.footer{gap:10px;flex-direction:column}}@media(max-width:380px){.grid{grid-template-columns:1fr}.poster{aspect-ratio:16/10}}
-</style></head><body><header><a class="logo" href="#"><b>◉</b> KINO KG</a><nav><a href="#catalog" data-key="watch">Көрүү</a><a href="#top" data-key="popular">Популярдуу</a><a href="#latest" data-key="new">Жаңы</a><a href="#genres" data-key="genres">Жанрлар</a></nav><div class="right"><input id="search" class="search" placeholder="Фильм издөө…"><select id="lang"><option value="ky">KY</option><option value="en">EN</option><option value="ru">RU</option></select></div></header><main><section class="hero"><div class="wrap"><div class="label" data-key="premium">ПРЕМИУМ САПАТ БӨЛҮМҮ</div><h1 data-key="hero">Фильмдер 60FPS онлайн</h1><p data-key="intro">Кинону жаңыча сезиңиз: кыймыл жумшак, сүрөт даана, чоң экранга ылайыктуу.</p><div class="badges"><span class="badge">60 FPS</span><span class="badge">FULL HD</span><span class="badge" data-key="clean">Жогорку сапат</span><span class="badge" data-key="screen">Чоң экран үчүн</span></div><a class="button" href="#catalog" data-key="browse">Каталогду көрүү ↓</a><div class="quick"><a href="#catalog" data-sort="popular" data-key="popular">Популярдуу 60FPS</a><a href="#catalog" data-sort="new" data-key="new">Жаңы фильмдер</a></div></div></section><section class="wrap stats"><div><strong id="filmcount">0</strong><span data-key="films">фильм</span></div><div><strong>3</strong><span data-key="languages">тил</span></div><div><strong>HD</strong><span data-key="quality">сапаттуу каталог</span></div></section><section class="section wrap" id="catalog"><div class="head"><div><div class="label" data-key="catalogLabel">КИНОТЕКА</div><h2 data-key="allFilms">Бардык фильмдер</h2></div><span class="muted" id="resultCount"></span></div><div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></section><section class="why" id="genres"><div class="wrap"><div class="label" data-key="why">ЭМНЕ ҮЧҮН 60FPS</div><h2 data-key="whyTitle">Кино жумшагыраак жана таасирдүүрөөк</h2><div class="whygrid"><article class="whybox"><h3 data-key="why1">Жумшак кыймыл</h3><p data-key="why1p">Ылдам көрүнүштөр табигый жана жылмакай сезилет.</p></article><article class="whybox"><h3 data-key="why2">Динамика үчүн</h3><p data-key="why2p">Экшн, фантастика жана укмуштуу окуялар өзгөчө көрүнөт.</p></article><article class="whybox"><h3 data-key="why3">Чоң экранда</h3><p data-key="why3p">Телевизордо, монитордо жана проектордо көрүүгө ылайыктуу.</p></article><article class="whybox"><h3 data-key="why4">Сапаттуу тандоо</h3><p data-key="why4p">Үйдө көрүү үчүн кылдат тандалган фильмдер каталогу.</p></article></div></div></section></main><footer class="footer wrap"><span>© 2026 KINO KG</span><span data-key="footer">Кино дүйнөсүн өз тилиңизде көрүңүз</span><button class="tab" id="add">+ Add movie</button></footer><div class="modal" id="modal"><div class="box"><button class="close" id="close">×</button><h2>Add movie</h2><form id="form" class="form"></form><button class="button" id="save" style="margin-top:14px">Save movie</button><p class="status" id="status"></p></div></div><script>
-const words={ky:{watch:'Көрүү',popular:'Популярдуу',new:'Жаңы',genres:'Жанрлар',premium:'ПРЕМИУМ САПАТ БӨЛҮМҮ',hero:'Фильмдер 60FPS онлайн',intro:'Кинону жаңыча сезиңиз: кыймыл жумшак, сүрөт даана, чоң экранга ылайыктуу.',clean:'Жогорку сапат',screen:'Чоң экран үчүн',browse:'Каталогду көрүү ↓',films:'фильм',languages:'тил',quality:'сапаттуу каталог',catalogLabel:'КИНОТЕКА',allFilms:'Бардык фильмдер',why:'ЭМНЕ ҮЧҮН 60FPS',whyTitle:'Кино жумшагыраак жана таасирдүүрөөк',why1:'Жумшак кыймыл',why1p:'Ылдам көрүнүштөр табигый жана жылмакай сезилет.',why2:'Динамика үчүн',why2p:'Экшн, фантастика жана укмуштуу окуялар өзгөчө көрүнөт.',why3:'Чоң экранда',why3p:'Телевизордо, монитордо жана проектордо көрүүгө ылайыктуу.',why4:'Сапаттуу тандоо',why4p:'Үйдө көрүү үчүн кылдат тандалган фильмдер каталогу.',footer:'Кино дүйнөсүн өз тилиңизде көрүңүз',search:'Фильм издөө…',all:'Баары',empty:'Фильм табылган жок.',views:'көрүү',fields:['Аталышы (KG)','Аталышы (EN)','Название (RU)','Жылы','Жанр (KG)','Жанр (EN)','Жанр (RU)','Постер сүрөтүнүн URL','Сүрөттөмө (KG)','Description (EN)','Описание (RU)']},en:{watch:'Browse',popular:'Popular',new:'New',genres:'Genres',premium:'PREMIUM QUALITY COLLECTION',hero:'60FPS movies online',intro:'Experience cinema differently: smoother motion, crisp visuals, made for the big screen.',clean:'Curated quality',screen:'For big screens',browse:'Browse catalog ↓',films:'films',languages:'languages',quality:'curated catalogue',catalogLabel:'LIBRARY',allFilms:'All movies',why:'WHY 60FPS',whyTitle:'Smoother, more immersive cinema',why1:'Smooth motion',why1p:'Fast-moving scenes feel fluid and natural.',why2:'Built for action',why2p:'Action, sci-fi, and adventure look especially vivid.',why3:'Big-screen ready',why3p:'Great on TVs, monitors, and projectors.',why4:'Quality picks',why4p:'A curated collection for watching at home.',footer:'Discover movies in your language',search:'Search movies…',all:'All',empty:'No movies found.',views:'views',fields:['Title (Kyrgyz)','Title (English)','Title (Russian)','Year','Genre (Kyrgyz)','Genre (English)','Genre (Russian)','Poster image URL','Description (Kyrgyz)','Description (English)','Description (Russian)']},ru:{watch:'Смотреть',popular:'Популярное',new:'Новинки',genres:'Жанры',premium:'КОЛЛЕКЦИЯ В ПРЕМИАЛЬНОМ КАЧЕСТВЕ',hero:'Фильмы 60FPS онлайн',intro:'Новый взгляд на кино: плавное движение, чёткое изображение и формат для большого экрана.',clean:'Отборное качество',screen:'Для больших экранов',browse:'Открыть каталог ↓',films:'фильмов',languages:'языка',quality:'отборный каталог',catalogLabel:'ФИЛЬМОТЕКА',allFilms:'Все фильмы',why:'ПОЧЕМУ 60FPS',whyTitle:'Более плавное и яркое кино',why1:'Плавное движение',why1p:'Динамичные сцены воспринимаются естественнее.',why2:'Для динамики',why2p:'Боевики, фантастика и приключения выглядят особенно эффектно.',why3:'Для большого экрана',why3p:'Подходит для телевизора, монитора и проектора.',why4:'Выбор качества',why4p:'Подборка фильмов для просмотра дома.',footer:'Откройте мир кино на своём языке',search:'Поиск фильмов…',all:'Все',empty:'Фильмы не найдены.',views:'просмотров',fields:['Название (кыргызский)','Название (английский)','Название (русский)','Год','Жанр (кыргызский)','Жанр (английский)','Жанр (русский)','URL постера','Описание (кыргызский)','Описание (английский)','Описание (русский)']}};
-let lang=localStorage.getItem('kinokg-language')||'ky',genre='all',sort='popular',films=[];const $=id=>document.getElementById(id);function escape(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function translate(){document.documentElement.lang=lang;document.querySelectorAll('[data-key]').forEach(n=>n.textContent=words[lang][n.dataset.key]||'');$('search').placeholder=words[lang].search;makeTabs();render()}function makeTabs(){let list=lang==='ky'?['Баары','Фантастика','Драма','Укмуштуу','Триллер','Экшн']:lang==='ru'?['Все','Фантастика','Драма','Приключения','Триллер','Боевик']:['All','Sci-fi','Drama','Adventure','Thriller','Action'];let canonical=['all','Фантастика','Драма','Укмуштуу','Триллер','Экшн'];$('tabs').innerHTML=list.map((x,i)=>`<button class="tab ${genre===canonical[i]?'active':''}" data-g="${canonical[i]}">${x}</button>`).join('');$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{genre=b.dataset.g;makeTabs();load()})}function render(){ $('filmcount').textContent=films.length;$('resultCount').textContent=films.length;$('grid').innerHTML=films.length?films.map(f=>`<article class="card"><img class="poster" src="${escape(f.poster)}" loading="lazy" alt="${escape(f['title_'+lang])}"><div class="body"><div class="title">${escape(f['title_'+lang])} · ${f.year}</div><div class="genre">${escape(f['genre_'+lang])} · 60 FPS</div><p class="desc">${escape(f['description_'+lang])}</p><div class="meta"><span>◉ ${f.views} ${words[lang].views}</span><span>HD · 60</span></div></div></article>`).join(''):`<div class="muted">${words[lang].empty}</div>`}async function load(){try{const r=await fetch(`/api/films?q=${encodeURIComponent($('search').value)}&genre=${encodeURIComponent(genre)}&sort=${sort}`);films=await r.json();render()}catch(e){$('grid').innerHTML='<p class="muted">Start the backend using: python3 app.py</p>'}}$('lang').value=lang;$('lang').onchange=e=>{lang=e.target.value;localStorage.setItem('kinokg-language',lang);translate();load()};$('search').oninput=load;document.querySelectorAll('[data-sort]').forEach(a=>a.onclick=()=>{sort=a.dataset.sort;load()});let keys=['title_ky','title_en','title_ru','year','genre_ky','genre_en','genre_ru','poster','description_ky','description_en','description_ru'];$('form').innerHTML=keys.map((k,i)=>`<label class="${k.startsWith('description')?'wide':''}"><small>${words[lang].fields[i]}</small>${k.startsWith('description')?`<textarea name="${k}" required></textarea>`:`<input name="${k}" ${k==='year'?'type="number"':'type="text"'} required>`}</label>`).join('');$('add').onclick=()=>$('modal').classList.add('open');$('close').onclick=()=>$('modal').classList.remove('open');$('save').onclick=async e=>{e.preventDefault();let data=Object.fromEntries(new FormData($('form')));data.views=0;data.published=1;try{let r=await fetch('/api/films',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});let out=await r.json();if(!r.ok)throw Error(out.error);$('status').textContent='Saved';$('form').reset();load()}catch(e){$('status').textContent='Error: '+e.message}};translate();load();
-</script></body></html>
+<!doctype html>
+<html lang="ky">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KINO.KG — Кыргыз киносу онлайн</title>
+<meta name="description" content="Кыргызстандын фильмдери: «Кыргыз керемети» классикасы, жаңы тасмалар, сеанстар, билеттер жана пикирлер — баары кыргыз тилинде.">
+<meta name="theme-color" content="#0b0c0f">
+<meta property="og:title" content="KINO.KG — Кыргыз киносу онлайн">
+<meta property="og:description" content="Кыргыз фильмдеринин эң толук каталогу: классика, заманбап тасмалар, кинотеатрлар жана онлайн билеттер.">
+<meta property="og:image" content="/static/img/hero.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23e3b25c'/><text x='16' y='23' font-size='19' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23141414'>K</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap inner">
+    <a class="logo" href="#/">
+      <span class="mark">K</span>
+      <span>KINO.KG<small>КЫРГЫЗ КИНОСУ</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#/" data-route="home">Башкы бет</a>
+      <a href="#/films" data-route="films">Фильмдер</a>
+      <a href="#/cinemas" data-route="cinemas">Кинотеатрлар</a>
+      <a href="#/showtimes" data-route="showtimes" data-t="sessions">Сеанстар</a>
+      <a href="#/about" data-route="about" data-t="about">Долбоор жөнүндө</a>
+    </nav>
+    <div class="top-actions">
+      <div class="city-pill">
+        <span data-t="city">Шаар</span>
+        <select id="city-select" aria-label="Шаар">
+          <option>Бишкек</option><option>Ош</option><option>Каракол</option><option>Жалал-Абад</option>
+        </select>
+      </div>
+      <button class="search-btn" id="search-open" aria-label="Издөө" title="Издөө (/)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <div id="lang-switch" class="chips" style="gap:2px"></div>
+      <div id="auth-slot" class="row" style="gap:8px"></div>
+      <button class="search-btn burger" id="burger" aria-label="Меню">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="app"><div class="wrap" style="padding:80px 0"><div class="skel" style="height:280px"></div></div></main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="#/"><span class="mark">K</span><span>KINO.KG<small>КЫРГЫЗ КИНОСУ</small></span></a>
+        <p class="muted small" style="margin-top:14px;max-width:300px" data-t="footerAbout">Кыргыз киносунун эң толук онлайн порталы: классика, жаңы тасмалар, сеанстар жана билеттер.</p>
+        <div class="row" style="margin-top:16px">
+          <span class="chip" style="pointer-events:none">🇰🇬 Кыргызстан</span>
+          <span class="chip" style="pointer-events:none">Кыргыз тилинде</span>
+        </div>
+      </div>
+      <div>
+        <h4 data-t="menu">Меню</h4>
+        <ul>
+          <li><a href="#/films" data-t="filmsMenu">Фильмдер каталогу</a></li>
+          <li><a href="#/showtimes" data-t="sessions">Сеанстар</a></li>
+          <li><a href="#/cinemas" data-t="cinemas">Кинотеатрлар</a></li>
+          <li><a href="#/tickets" data-t="myTickets">Менин билеттерим</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-t="help">Жардам</h4>
+        <ul>
+          <li><a href="#/about" data-t="about">Долбоор жөнүндө</a></li>
+          <li><a href="#/about#faq" data-t="faq">Көп берилүүчү суроолор</a></li>
+          <li><a href="#/about#refund" data-t="refundRules">Билетти кайтаруу</a></li>
+          <li><a href="mailto:info@kinokg.kg">info@kinokg.kg</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-t="newsletter">Жаңылыктар</h4>
+        <p class="muted small" data-t="newsletterText">Жаңы премьералар жана атайын сунуштар жөнүндө биринчи болуп билиңиз.</p>
+        <form class="newsletter" id="newsletter-form" style="margin-top:12px">
+          <input type="email" name="email" placeholder="почтаңыз@mail.kg" required aria-label="Email">
+          <button class="btn btn-primary btn-sm" type="submit">→</button>
+        </form>
+        <p class="small" id="newsletter-msg" style="margin-top:8px"></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 KINO.KG · <span data-t="footerRights">Бардык укуктар корголгон</span></span>
+      <span data-t="footerNote">Кыргыз киносу — дүйнөлүк кинематографиянын керемети</span>
+    </div>
+  </div>
+</footer>
+
+<div id="modal-root"></div>
+<div id="toasts"></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="inner">
+    <div class="search-big">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8b919e" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search-input" placeholder="Фильм, режиссёр, актёр издеңиз…" autocomplete="off" aria-label="Издөө">
+      <button class="x" id="search-close" aria-label="Жабуу">✕</button>
+    </div>
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>/</kbd> ачуу</span><span><kbd>Esc</kbd> жабуу</span><span><kbd>↑↓</kbd> тандоо</span></div>
+  </div>
+</div>
+
+<script src="/static/js/vendor-qrcode.js"></script>
+<script src="/static/js/core.js"></script>
+<script src="/static/js/pages-main.js"></script>
+<script src="/static/js/pages-booking.js"></script>
+<script src="/static/js/pages-account.js"></script>
+</body>
+</html>

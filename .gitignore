@@ -1,0 +1,21 @@
+# Демо база жана генерацияланган файлдар (иштеткенде кайра жаралат)
+data/
+kinokg.sqlite3
+kinokg.sqlite3-*
+static/img/posters/*.svg
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Редакторлор / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Сырдуу маалымат
+.env
+.env.local
